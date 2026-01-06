@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Entities Explained</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .entity-example {
+            background-color: #f4f4f4;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        code {
+            background-color: #e9e9e9;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Understanding HTML Entities</h1>
+    <p>HTML entities are used to display reserved characters (like <code>&lt;</code> or <code>&gt;</code>) or characters that are not present on a standard keyboard (like copyright symbols).</p>
+    <p>There are two main ways to write entities:</p>
+    <ul>
+        <li><b>Named Entities:</b> Start with an ampersand (<code>&amp;</code>) and end with a semicolon (<code>;</code>). Example: <code>&amp;lt;</code></li>
+        <li><b>Numeric Entities:</b>
+            <ul>
+                <li><b>Decimal:</b> Start with <code>&amp;#</code> and end with a semicolon (<code>;</code>). Example: <code>&amp;#60;</code></li>
+                <li><b>Hexadecimal:</b> Start with <code>&amp;#x</code> and end with a semicolon (<code>;</code>). Example: <code>&amp;#x3C;</code></li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Common HTML Entities</h2>
+
+    <h3>Reserved Characters</h3>
+    <div class="entity-example">
+        <p><b>Less Than Sign:</b></p>
+        <p>Code: <code>&amp;lt;</code> or <code>&amp;#60;</code> or <code>&amp;#x3C;</code></p>
+        <p>Result: &lt;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Greater Than Sign:</b></p>
+        <p>Code: <code>&amp;gt;</code> or <code>&amp;#62;</code> or <code>&amp;#x3E;</code></p>
+        <p>Result: &gt;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Ampersand:</b> (Used to start an entity, so it needs its own entity to display itself)</p>
+        <p>Code: <code>&amp;amp;</code> or <code>&amp;#38;</code> or <code>&amp;#x26;</code></p>
+        <p>Result: &amp;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Double Quote:</b> (Useful inside attribute values if the attribute uses double quotes)</p>
+        <p>Code: <code>&amp;quot;</code> or <code>&amp;#34;</code> or <code>&amp;#x22;</code></p>
+        <p>Result: &quot;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Single Quote (Apostrophe):</b> (Useful inside attribute values if the attribute uses single quotes)</p>
+        <p>Code: <code>&amp;apos;</code> (HTML5 only) or <code>&amp;#39;</code> or <code>&amp;#x27;</code></p>
+        <p>Result: &apos;</p>
+    </div>
+
+    <h3>Common Symbols</h3>
+    <div class="entity-example">
+        <p><b>Copyright Symbol:</b></p>
+        <p>Code: <code>&amp;copy;</code> or <code>&amp;#169;</code> or <code>&amp;#xA9;</code></p>
+        <p>Result: &copy; 2025</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Registered Trademark Symbol:</b></p>
+        <p>Code: <code>&amp;reg;</code> or <code>&amp;#174;</code> or <code>&amp;#xAE;</code></p>
+        <p>Result: &reg;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Trademark Symbol:</b></p>
+        <p>Code: <code>&amp;trade;</code> or <code>&amp;#8482;</code> or <code>&amp;#x2122;</code></p>
+        <p>Result: &trade;</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Euro Symbol:</b></p>
+        <p>Code: <code>&amp;euro;</code> or <code>&amp;#8364;</code> or <code>&amp;#x20AC;</code></p>
+        <p>Result: &euro;100</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Non-breaking Space:</b> (Prevents a line break between words)</p>
+        <p>Code: <code>&amp;nbsp;</code> or <code>&amp;#160;</code> or <code>&amp;#xA0;</code></p>
+        <p>Result: This&nbsp;is&nbsp;one&nbsp;line.</p>
+    </div>
+
+    <h3>Mathematical Symbols</h3>
+    <div class="entity-example">
+        <p><b>Plus-Minus Sign:</b></p>
+        <p>Code: <code>&amp;plusmn;</code> or <code>&amp;#177;</code> or <code>&amp;#xB1;</code></p>
+        <p>Result: &plusmn;5</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Multiplication Sign:</b></p>
+        <p>Code: <code>&amp;times;</code> or <code>&amp;#215;</code> or <code>&amp;#xD7;</code></p>
+        <p>Result: 5 &times; 3 = 15</p>
+    </div>
+
+    <div class="entity-example">
+        <p><b>Division Sign:</b></p>
+        <p>Code: <code>&amp;divide;</code> or <code>&amp;#247;</code> or <code>&amp;#xF7;</code></p>
+        <p>Result: 10 &divide; 2 = 5</p>
+    </div>
+
+    <h2>Why use HTML Entities?</h2>
+    <ul>
+        <li>To display characters that are reserved in HTML (e.g., <code>&lt;</code> and <code>&gt;</code> for tags).</li>
+        <li>To display characters that are not easily typed on a keyboard (e.g., <code>&copy;</code>, <code>&euro;</code>).</li>
+        <li>To ensure consistent display across different browsers and operating systems, especially for special characters.</li>
+        <li>To prevent browsers from misinterpreting characters as part of the HTML structure.</li>
+    </ul>
+
+</body>
+</html>

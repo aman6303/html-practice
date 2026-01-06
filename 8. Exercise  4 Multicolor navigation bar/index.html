@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multicolor Nav Bar</title>
+    <style>
+        /* * --- COLOR CONTROLS ---
+         * Change the hex codes below to update the entire navbar color scheme.
+         */
+        :root {
+            --primary-color: #ff8c00;    /* First color in the gradient */
+            --secondary-color: #ff007f; /* Second color in the gradient */
+            --hover-color: rgba(255, 255, 255, 0.2); /* Link hover background */
+            --text-color: #ffffff;      /* Link text color */
+        }
+
+        /* Basic body styling for centering the navbar */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        /* Navigation Bar Container */
+        nav {
+            /* Using CSS variables for the background gradient */
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Unordered list styling */
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex; /* Aligns items horizontally */
+        }
+
+        /* List item and anchor tag styling */
+        nav ul li a {
+            display: block;
+            padding: 15px 25px;
+            /* Using CSS variable for text color */
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+        }
+
+        /* Hover effect */
+        nav ul li a:hover {
+            /* Using CSS variable for hover background */
+            background-color: var(--hover-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+</body>
+</html>

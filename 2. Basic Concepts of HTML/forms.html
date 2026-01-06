@@ -1,0 +1,38 @@
+<form action="/submit" method="POST">
+    <!-- Text Input -->
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" placeholder="Enter your name" required>
+      
+    <!-- Password Input -->
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <!-- Radio Buttons -->
+    <p>Preferred Language:</p>
+    <input type="radio" id="python" name="language" value="python" checked>
+    <label for="python">Python</label>  
+
+    <input type="radio" id="javascript" name="language" value="javascript">
+    <label for="javascript">JavaScript</label>
+
+    <!-- Checkboxes -->
+    <input type="checkbox" id="subscribe" name="subscribe" value="yes">
+    <label for="subscribe">Subscribe to newsletter</label>
+    
+    <!-- Dropdown Menu -->
+    <label for="experience">Experience Level:</label>
+    <select id="experience" name="experience">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+    
+    <!-- Textarea -->
+    <label for="bio">Short Bio:</label>  
+
+    <textarea id="bio" name="bio" rows="4" cols="50"></textarea>
+
+    <!-- Submit Button -->
+    <button type="submit">Register</button>
+</form>
+

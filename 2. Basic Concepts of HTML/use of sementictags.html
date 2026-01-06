@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Tags Demonstration</title>
+</head>
+<body>
+
+    <!-- <header>: Represents introductory content, usually containing a group of introductory or navigational aids. -->
+    <header>
+        <h1>Website Title</h1>
+        <p>A demonstration of semantic HTML5 tags</p>
+    </header>
+
+    <!-- <nav>: Represents a section of a page that links to other pages or to parts within the page: a section with navigation links. -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- <main>: Represents the dominant content of the <body>. It should only appear once per document. -->
+    <main>
+        <h2>Welcome to Our Semantic Page!</h2>
+
+        <!-- <article>: Represents a self-contained composition in a document, page, application, or site, which is intended to be independently distributable or reusable. -->
+        <article id="blog">
+            <h3>Understanding Semantic HTML</h3>
+            <p>Semantic HTML introduces meaning to the web page content rather than just presentation. Tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> help browsers and developers understand the structure and purpose of different parts of a document.</p>
+            
+            <!-- <section>: Represents a standalone section of a document, which doesn't have a more specific semantic element to represent it. -->
+            <section>
+                <h4>Benefits of Semantic HTML</h4>
+                <ul>
+                    <li>Improved Accessibility for screen readers.</li>
+                    <li>Better SEO (Search Engine Optimization).</li>
+                    <li>Easier to maintain and understand code.</li>
+                    <li>More consistent cross-browser rendering.</li>
+                </ul>
+            </section>
+
+            <!-- <figure> and <figcaption>: Used to encapsulate media content (like images, videos, code snippets) and its caption. -->
+            <figure>
+                <img src="https://via.placeholder.com/400x200?text=Semantic+HTML" alt="Diagram showing semantic HTML structure">
+                <figcaption>Figure 1: An example of a semantic HTML structure.</figcaption>
+            </figure>
+
+            <p>Published on <time datetime="2025-10-08">October 8, 2025</time> by GitHub Copilot.</p>
+        </article>
+
+        <!-- <aside>: Represents a portion of a document whose content is only indirectly related to the document's main content. -->
+        <aside>
+            <h3>Related Links</h3>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">MDN HTML Elements Reference</a></li>
+                <li><a href="https://www.w3.org/TR/html5/" target="_blank">HTML5 Specification</a></li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- <footer>: Represents a footer for its nearest sectioning content or sectioning root element. -->
+    <footer>
+        <p>&copy; <time datetime="2025">2025</time> Semantic HTML Demo. All rights reserved.</p>
+        <address>
+            Contact us at <a href="mailto:info@example.com">info@example.com</a>
+        </address>
+    </footer>
+
+</body>
+</html>

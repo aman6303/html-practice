@@ -1,0 +1,226 @@
+<!doctype html>
+<!--
+    index.html - Basic HTML concepts demo
+    Includes: doctype, meta, headings, text, lists, links, images, forms,
+    tables, semantic elements, media, canvas, inline CSS & JS, accessibility tips.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="A compact demo of basic HTML concepts for learning and reference." />
+        <title>HTML Basics Demo</title>
+
+        <!-- Internal CSS: small demo of styling & responsive rule -->
+        <style>
+            :root{
+                --brand:#0b74de;
+                --muted:#666;
+                --bg:#f7f9fc;
+            }
+            html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111}
+            header,footer{background:linear-gradient(90deg,var(--brand),#3aa0ff);color:white;padding:1rem}
+            main{max-width:900px;margin:1rem auto;padding:1rem;background:white;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+            h1{margin-top:0}
+            .muted{color:var(--muted)}
+            .grid{display:grid;grid-template-columns:1fr 300px;gap:1rem}
+            @media (max-width:700px){.grid{grid-template-columns:1fr}}
+            nav ul{list-style:none;padding:0;display:flex;gap:0.5rem}
+            nav a{color:white;text-decoration:none;padding:0.25rem 0.5rem;border-radius:4px}
+            nav a:hover{background:rgba(255,255,255,0.12)}
+            table{width:100%;border-collapse:collapse}
+            th,td{border:1px solid #ddd;padding:0.5rem;text-align:left}
+            .controls{display:flex;gap:0.5rem;align-items:center}
+            .hidden{display:none}
+            footer small{opacity:0.9}
+        </style>
+
+        <!-- Small script to toggle theme & validate form (internal JS) -->
+        <script>
+            // Theme toggle (light/dark) - demonstrates DOM access & class manipulation
+            function toggleTheme(){
+                document.documentElement.classList.toggle('dark');
+                document.getElementById('themeStatus').textContent = document.documentElement.classList.contains('dark') ? 'Dark' : 'Light';
+            }
+
+            // Simple client-side form validation example
+            function handleSubmit(e){
+                e.preventDefault();
+                const form = e.target;
+                const name = form.querySelector('[name="fullname"]').value.trim();
+                const email = form.querySelector('[name="email"]').value.trim();
+                const message = form.querySelector('[name="message"]').value.trim();
+                let errors = [];
+                if(name.length < 2) errors.push('Full name must be at least 2 characters');
+                if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.push('Please enter a valid email');
+                if(message.length === 0) errors.push('Message cannot be empty');
+                const output = document.getElementById('formResult');
+                if(errors.length){
+                    output.textContent = errors.join('; ');
+                    output.style.color = 'crimson';
+                } else {
+                    output.textContent = 'Form is valid. (Demo only — no network submit)';
+                    output.style.color = 'green';
+                    form.reset();
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <header>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                    <h1>HTML Basics Demo</h1>
+                    <p class="muted">A compact, annotated example showing core HTML features</p>
+                </div>
+                <nav aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#content">Content</a></li>
+                        <li><a href="#form">Form</a></li>
+                        <li><a href="#table">Table</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="content">
+            <section aria-labelledby="intro">
+                <h2 id="intro">Document structure & meta</h2>
+                <p>This document begins with a doctype declaration (<code>&lt;!doctype html&gt;</code>), uses a UTF-8 charset, a responsive <code>viewport</code>, and includes a descriptive <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code>.</p>
+            </section>
+
+            <div class="grid">
+                <div>
+                    <section aria-labelledby="text">
+                        <h3 id="text">Text, headings & lists</h3>
+                        <p>HTML provides semantic elements for content. Use headings <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> to define document structure.</p>
+                        <h4>Example list</h4>
+                        <ul>
+                            <li>Unordered list item</li>
+                            <li>Another item with <strong>strong</strong> and <em>emphasis</em></li>
+                        </ul>
+                        <h4>Ordered list</h4>
+                        <ol>
+                            <li>First step</li>
+                            <li>Second step</li>
+                        </ol>
+                    </section>
+
+                    <section aria-labelledby="links">
+                        <h3 id="links">Links, images & media</h3>
+                        <p>Links use <code>&lt;a&gt;</code>. Always prefer descriptive link text for accessibility.</p>
+                        <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN Web Docs on HTML</a></p>
+
+                        <figure>
+                            <img src="https://via.placeholder.com/600x200.png?text=Image+Demo" alt="Placeholder demo image" style="max-width:100%;height:auto;border:1px solid #eee"/>
+                            <figcaption class="muted">An example <code>&lt;figure&gt;</code> with an image and caption.</figcaption>
+                        </figure>
+
+                        <h4>Audio & Video</h4>
+                        <video controls width="320" aria-label="Sample video">
+                            <source src="" type="video/mp4" />
+                            <!-- No src: placeholder to show syntax. To use, provide a video file URL. -->
+                            Your browser does not support the video element.
+                        </video>
+                        <audio controls>
+                            <source src="" type="audio/mpeg" />
+                            Your browser does not support the audio element.
+                        </audio>
+                    </section>
+
+                    <section aria-labelledby="semantics">
+                        <h3 id="semantics">Semantic elements</h3>
+                        <p>Elements like <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;nav&gt;</code> give structure and meaning to content.</p>
+                        <article>
+                            <h4>Article example</h4>
+                            <p>This is an <code>&lt;article&gt;</code>—useful for stand-alone pieces like blog posts.</p>
+                        </article>
+                        <aside>
+                            <p class="muted">This is an aside for tangential content.</p>
+                        </aside>
+                    </section>
+
+                    <section aria-labelledby="canvas">
+                        <h3 id="canvas">Canvas (drawing)</h3>
+                        <p>The <code>&lt;canvas&gt;</code> element is a drawing surface controlled by JavaScript.</p>
+                        <canvas id="demoCanvas" width="300" height="100" style="border:1px solid #ccc">Fallback text for older browsers.</canvas>
+                        <script>
+                            // draw a simple rectangle and text on the canvas
+                            (function(){
+                                const c = document.getElementById('demoCanvas');
+                                if(c && c.getContext){
+                                    const ctx = c.getContext('2d');
+                                    ctx.fillStyle = '#0b74de';
+                                    ctx.fillRect(10,10,80,60);
+                                    ctx.fillStyle = 'white';
+                                    ctx.font = '14px sans-serif';
+                                    ctx.fillText('Canvas',18,42);
+                                }
+                            })();
+                        </script>
+                    </section>
+
+                </div>
+
+                <aside>
+                    <section aria-labelledby="form">
+                        <h3 id="form">Forms & inputs</h3>
+                        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+                            <label for="fullname">Full Name</label><br />
+                            <input id="fullname" name="fullname" type="text" placeholder="Your name" required style="width:100%;padding:0.4rem;margin-bottom:0.5rem" />
+
+                            <label for="email">Email</label><br />
+                            <input id="email" name="email" type="email" placeholder="you@example.com" required style="width:100%;padding:0.4rem;margin-bottom:0.5rem" />
+
+                            <label for="message">Message</label><br />
+                            <textarea id="message" name="message" rows="4" placeholder="Your message" required style="width:100%;padding:0.4rem;margin-bottom:0.5rem"></textarea>
+
+                            <div class="controls">
+                                <button type="submit">Send</button>
+                                <button type="reset">Reset</button>
+                            </div>
+                            <div id="formResult" aria-live="polite" style="margin-top:0.5rem"></div>
+                        </form>
+
+                        <h4>Form controls</h4>
+                        <label><input type="checkbox" name="subscribe" /> Subscribe to updates</label><br />
+                        <label for="range">Example range</label><br />
+                        <input id="range" type="range" min="0" max="100" value="50" />
+                    </section>
+
+                    <section aria-labelledby="access">
+                        <h4 id="access">Accessibility notes</h4>
+                        <ul>
+                            <li>Use <code>alt</code> on images.</li>
+                            <li>Provide labels for form controls.</li>
+                            <li>Use semantic HTML for structure and ARIA when necessary.</li>
+                        </ul>
+                        <div style="margin-top:0.5rem">
+                            <button onclick="toggleTheme()">Toggle Theme (<span id="themeStatus">Light</span>)</button>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+
+            <section aria-labelledby="table">
+                <h3 id="table">Tables</h3>
+                <p>Tables display tabular data. Avoid using tables for layout.</p>
+                <table aria-describedby="tableDesc">
+                    <caption id="tableDesc">Sample pricing table</caption>
+                    <thead>
+                        <tr><th>Plan</th><th>Price</th><th>Users</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Free</td><td>$0</td><td>1</td></tr>
+                        <tr><td>Pro</td><td>$9/mo</td><td>5</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+
+        <footer>
+            <small>Created for learning — example only. Last updated: October 8, 2025.</small>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph Styling</title>
+    <style>
+        .container p:first-child {
+            background-color: yellow;
+            color: red;
+        }
+
+        .container p:not(:first-child) {
+            background-color: blue;
+            color: white;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>This is the first paragraph. It should have a yellow background and red text.</p>
+        <p>This is the second paragraph. It should have a blue background and white text.</p>
+        <p>This is the third paragraph. It should have a blue background and white text.</p>
+        <p>This is the fourth paragraph. It should have a blue background and white text.</p>
+        <p>This is the fifth paragraph. It should have a blue background and white text.</p>
+        <p>This is the sixth paragraph. It should have a blue background and white text.</p>
+    </div>
+</body>
+</html>
